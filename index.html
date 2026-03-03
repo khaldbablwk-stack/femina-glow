@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="femina glow - متجر متخصص في منتجات العناية الطبيعية بالبشرة والجسم">
+    <meta name="keywords" content="عناية بالبشرة, منتجات طبيعية, زيوت عضوية, سيرومات, موريتانيا">
+    <meta property="og:title" content="femina glow ✨">
+    <meta property="og:description" content="اكتشفي جمالك الطبيعي مع منتجاتنا العضوية">
+    <meta property="og:type" content="website">
+    <title>femina glow ✨ | منتجات العناية الطبيعية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo" onclick="scrollToSection('hero')">
+                    <img src="images/logo.png" alt="femina glow" class="logo-img">
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <button class="nav-btn active" data-category="all" onclick="filterProducts('all')">جميع المنتجات</button>
+                    <button class="nav-btn" data-category="skincare" onclick="filterProducts('skincare')">العناية بالبشرة</button>
+                    <button class="nav-btn" data-category="bodycare" onclick="filterProducts('bodycare')">العناية بالجسم</button>
+                    <button class="nav-btn" data-category="perfumes" onclick="filterProducts('perfumes')">عطور طبيعية</button>
+                </nav>
+
+                <!-- Actions -->
+                <div class="header-actions">
+                    <!-- Search Button -->
+                    <button class="icon-btn" onclick="toggleSearch()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <button class="icon-btn wishlist-btn" onclick="toggleWishlistSidebar()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                        <span class="badge" id="wishlist-badge">0</span>
+                    </button>
+
+                    <!-- Cart - Shopping Basket Icon -->
+                    <button class="icon-btn cart-btn" onclick="toggleCartSidebar()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        <span class="badge" id="cart-badge">0</span>
+                    </button>
+
+                    <!-- Mobile Menu -->
+                    <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar" id="search-bar">
+                <div class="search-input-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    <input type="text" placeholder="ابحثي عن منتج..." id="search-input" oninput="searchProducts(this.value)">
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <button class="mobile-nav-btn active" data-category="all" onclick="filterProducts('all'); toggleMobileMenu();">جميع المنتجات</button>
+            <button class="mobile-nav-btn" data-category="skincare" onclick="filterProducts('skincare'); toggleMobileMenu();">العناية بالبشرة</button>
+            <button class="mobile-nav-btn" data-category="bodycare" onclick="filterProducts('bodycare'); toggleMobileMenu();">العناية بالجسم</button>
+            <button class="mobile-nav-btn" data-category="perfumes" onclick="filterProducts('perfumes'); toggleMobileMenu();">عطور طبيعية</button>
+            <button class="mobile-nav-btn" data-category="serums" onclick="filterProducts('serums'); toggleMobileMenu();">سيرومات وزيوت</button>
+            <button class="mobile-nav-btn" data-category="bundles" onclick="filterProducts('bundles'); toggleMobileMenu();">باقات العناية</button>
+            <hr>
+            <button class="mobile-nav-btn" onclick="scrollToSection('about'); toggleMobileMenu();">من نحن</button>
+            <button class="mobile-nav-btn" onclick="scrollToSection('contact'); toggleMobileMenu();">تواصل معنا</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-decorations">
+            <svg class="star-decoration" style="top: 10%; left: 10%;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#c9b896"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star-decoration" style="top: 20%; right: 15%; animation-delay: 1s;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#c97b8a"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star-decoration" style="bottom: 30%; left: 20%; animation-delay: 2s;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#7a8b6e"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="moon-decoration" style="top: 15%; right: 8%;" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c9b896" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <svg class="flower-decoration" style="bottom: 25%; right: 12%; animation-delay: 1s;" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#c97b8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9m-4.5 3a4.5 4.5 0 1 0 4.5 4.5M7.5 12H9m3 4.5a4.5 4.5 0 1 0 4.5-4.5M12 16.5V15m4.5-3a4.5 4.5 0 1 0-4.5 4.5M16.5 12H15"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <div class="circle-decoration" style="top: -10%; right: -10%;"></div>
+            <div class="circle-decoration olive" style="bottom: -15%; left: -15%;"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"></path></svg>
+                    <span>منتجات طبيعية 100%</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span>اكتشفي</span>
+                    <span class="gradient-text">جمالك الطبيعي</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    منتجات عناية بالبشرة والجسم مصنوعة من مكونات طبيعية نقية
+                    <br>لبشرة صحية ومشرقة
+                </p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('products')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"></path></svg>
+                        اكتشفي المنتجات
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('about')">
+                        تعرفي علينا
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">منتج طبيعي</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5K+</div>
+                        <div class="stat-label">عميلة سعيدة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">طبيعي</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="scroll-down" onclick="scrollToSection('products')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+        </button>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"></path></svg>
+                    <span>منتجاتنا المميزة</span>
+                </div>
+                <h2 class="section-title">اكتشفي منتجات العناية الطبيعية</h2>
+                <p class="section-subtitle">مجموعة مختارة من أفضل المنتجات الطبيعية للعناية ببشرتك وجسمك</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all" onclick="filterProducts('all')">
+                        جميع المنتجات
+                        <span class="count">(20)</span>
+                    </button>
+                    <button class="filter-btn" data-category="skincare" onclick="filterProducts('skincare')">
+                        العناية بالبشرة
+                        <span class="count">(5)</span>
+                    </button>
+                    <button class="filter-btn" data-category="bodycare" onclick="filterProducts('bodycare')">
+                        العناية بالجسم
+                        <span class="count">(4)</span>
+                    </button>
+                    <button class="filter-btn" data-category="perfumes" onclick="filterProducts('perfumes')">
+                        عطور طبيعية
+                        <span class="count">(3)</span>
+                    </button>
+                    <button class="filter-btn" data-category="serums" onclick="filterProducts('serums')">
+                        سيرومات وزيوت
+                        <span class="count">(4)</span>
+                    </button>
+                    <button class="filter-btn" data-category="bundles" onclick="filterProducts('bundles')">
+                        باقات العناية
+                        <span class="count">(4)</span>
+                    </button>
+                </div>
+
+                <div class="advanced-filters">
+                    <select class="filter-select" id="skin-type-filter" onchange="applyFilters()">
+                        <option value="all">جميع أنواع البشرة</option>
+                        <option value="dry">جافة</option>
+                        <option value="oily">دهنية</option>
+                        <option value="combination">مختلطة</option>
+                        <option value="sensitive">حساسة</option>
+                        <option value="normal">عادية</option>
+                    </select>
+
+                    <select class="filter-select" id="price-filter" onchange="applyFilters()">
+                        <option value="all">جميع الأسعار</option>
+                        <option value="under5000">أقل من 5,000 أوقية</option>
+                        <option value="5000to10000">5,000 - 10,000 أوقية</option>
+                        <option value="over10000">أكثر من 10,000 أوقية</option>
+                    </select>
+
+                    <select class="filter-select" id="sort-filter" onchange="applyFilters()">
+                        <option value="newest">الأحدث</option>
+                        <option value="bestseller">الأكثر مبيعًا</option>
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                        <option value="rating">الأعلى تقييمًا</option>
+                    </select>
+
+                    <button class="reset-btn" onclick="resetFilters()">إعادة تعيين</button>
+                </div>
+            </div>
+
+            <div class="results-count">
+                تم العثور على <span id="results-count">20</span> منتج
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more-container" id="load-more-container">
+                <button class="btn btn-secondary" onclick="loadMoreProducts()">تحميل المزيد</button>
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results" id="no-results" style="display: none;">
+                <div class="no-results-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                </div>
+                <h3>لا توجد منتجات مطابقة</h3>
+                <p>جربي تغيير الفلاتر للعثور على ما تبحثين عنه</p>
+                <button class="btn btn-primary" onclick="resetFilters()">إعادة تعيين الفلاتر</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge olive">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                    <span>قصتنا</span>
+                </div>
+                <h2 class="section-title">نؤمن بجمالك الطبيعي</h2>
+                <p class="section-subtitle">في femina glow، نؤمن أن الجمال الحقيقي يأتي من الداخل. منتجاتنا مصممة لتغذية بشرتك بأفضل ما تقدمه الطبيعة.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                    </div>
+                    <h3>مكونات طبيعية 100%</h3>
+                    <p>نستخدم فقط مكونات عضوية نقية خالية من المواد الكيميائية الضارة</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>خالي من القسوة على الحيوانات</h3>
+                    <p>منتجاتنا لم تُختبر على الحيوانات أبدًا</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>
+                    </div>
+                    <h3>تركيبات خفيفة</h3>
+                    <p>مناسبة لجميع أنواع البشرة حتى الحساسة</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"></path></svg>
+                    </div>
+                    <h3>نتائج ملحوظة</h3>
+                    <p>تركيبات فعالة تعطي نتائج حقيقية من أول استخدام</p>
+                </div>
+            </div>
+
+            <div class="about-story">
+                <div class="story-image">
+                    <img src="images/about/story.jpg" alt="femina glow story" loading="lazy">
+                    <div class="story-decoration deco-1"></div>
+                    <div class="story-decoration deco-2"></div>
+                </div>
+                <div class="story-content">
+                    <h3>رحلة بدأت من حب الطبيعة</h3>
+                    <p>بدأت قصتنا في عام 2020، عندما قررنا أن نقدم للعالم بديلاً طبيعياً للمنتجات الكيميائية المليئة بالمواد الضارة. بحثنا في أعماق الطبيعة لنستخرج أفضل المكونات العضوية التي تغذي البشرة دون المساس بصحتها.</p>
+                    <p>كل منتج في femina glow يمر بمراحل اختبار دقيقة لضمان فعاليته وأمانه. نعمل مع خبراء التجميل وعلماء الأعشاب لتطوير تركيبات فريدة تجمع بين الحكمة التقليدية والعلم الحديث.</p>
+                    <p>نفخر بأن منتجاتنا خالية من البارابين والسلفات والعطور الصناعية. نستخدم فقط زيوت عطرية طبيعية ونباتات عضوية معتمدة.</p>
+                    
+                    <div class="story-stats">
+                        <div class="story-stat">
+                            <div class="story-stat-number">4+</div>
+                            <div class="story-stat-label">سنوات من الخبرة</div>
+                        </div>
+                        <div class="story-stat">
+                            <div class="story-stat-number">20+</div>
+                            <div class="story-stat-label">منتج طبيعي</div>
+                        </div>
+                        <div class="story-stat">
+                            <div class="story-stat-number">5K+</div>
+                            <div class="story-stat-label">عميلة سعيدة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="values-section">
+                <div class="values-header">
+                    <h3>قيمنا</h3>
+                    <p>المبادئ التي نلتزم بها في كل خطوة</p>
+                </div>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                        </div>
+                        <h4>الجودة أولاً</h4>
+                        <p>نختار بعناية كل مكون لضمان أعلى معايير الجودة</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9m-4.5 3a4.5 4.5 0 1 0 4.5 4.5M7.5 12H9m3 4.5a4.5 4.5 0 1 0 4.5-4.5M12 16.5V15m4.5-3a4.5 4.5 0 1 0-4.5 4.5M16.5 12H15"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </div>
+                        <h4>استدامة البيئة</h4>
+                        <p>عبوات صديقة للبيئة وممارسات إنتاج مستدامة</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                        </div>
+                        <h4>الشفافية</h4>
+                        <p>نكشف عن جميع المكونات بصراحة تامة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="femina glow" class="footer-logo-img">
+                    </div>
+                    <p class="footer-desc">منتجات عناية طبيعية بالبشرة والجسم، مصنوعة بأفضل المكونات العضوية لبشرة صحية ومشرقة.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                        </a>
+                        <a href="https://wa.me/+222XXXXXXXXX" target="_blank" class="social-link" aria-label="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </a>
+                        <a href="mailto:info@feminaglow.com" class="social-link" aria-label="Email">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                        </a>
+                        <a href="https://tiktok.com/@feminaglow" target="_blank" class="social-link" aria-label="TikTok">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#products">منتجاتنا</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="footer-links">
+                    <h4>الأقسام</h4>
+                    <ul>
+                        <li><a href="#products" onclick="filterProducts('skincare')">العناية بالبشرة</a></li>
+                        <li><a href="#products" onclick="filterProducts('bodycare')">العناية بالجسم</a></li>
+                        <li><a href="#products" onclick="filterProducts('perfumes')">عطور طبيعية</a></li>
+                        <li><a href="#products" onclick="filterProducts('serums')">سيرومات وزيوت</a></li>
+                        <li><a href="#products" onclick="filterProducts('bundles')">باقات العناية</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>نواكشوط، موريتانيا</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <a href="tel:+222XXXXXXXXX">+222 XX XX XX XX</a>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                            <a href="mailto:info@feminaglow.com">info@feminaglow.com</a>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <a href="https://wa.me/+222XXXXXXXXX" target="_blank">واتساب</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 femina glow. جميع الحقوق محفوظة.</p>
+                <p class="made-with">صنع بـ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#c97b8a" stroke="none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg> للعناية بجمالك</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="sidebar-overlay" id="cart-overlay" onclick="toggleCartSidebar()"></div>
+    <div class="sidebar cart-sidebar" id="cart-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <div class="sidebar-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                </div>
+                <div>
+                    <h3>سلة المشتريات</h3>
+                    <p class="sidebar-subtitle"><span id="cart-count">0</span> منتجات</p>
+                </div>
+            </div>
+            <button class="sidebar-close" onclick="toggleCartSidebar()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+        <div class="sidebar-content" id="cart-content">
+            <!-- Cart items will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="sidebar-overlay" id="wishlist-overlay" onclick="toggleWishlistSidebar()"></div>
+    <div class="sidebar wishlist-sidebar" id="wishlist-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <div class="sidebar-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </div>
+                <div>
+                    <h3>المفضلة</h3>
+                    <p class="sidebar-subtitle"><span id="wishlist-count-sidebar">0</span> منتجات</p>
+                </div>
+            </div>
+            <button class="sidebar-close" onclick="toggleWishlistSidebar()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+        <div class="sidebar-content" id="wishlist-content">
+            <!-- Wishlist items will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="product-modal-overlay" onclick="closeProductModal()"></div>
+    <div class="modal product-modal" id="product-modal">
+        <button class="modal-close" onclick="closeProductModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+        <div class="modal-content" id="modal-content">
+            <!-- Product details will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-to-top" id="scroll-to-top" onclick="scrollToTop()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
